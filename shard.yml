@@ -1,0 +1,13 @@
+name: garnet-expression
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+description: A small, closed, typed expression language for Garnet data (conditions, formulas) with a checker, a compiled evaluator and Crystal lowering
+
+dependencies:
+  garnet-color:
+    github: garnet-engine/color
+    branch: main
+  garnet-math:
+    github: garnet-engine/math
+    branch: main

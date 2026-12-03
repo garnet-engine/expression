@@ -1,0 +1,21 @@
+Globs:
+  - "src/**/*.cr"
+  - "spec/**/*.cr"
+
+Excluded:
+  - lib/**
+  - spec/.codegen/**
+
+Version: "1.7.0"
+
+# These methods dispatch over the closed sets of node kinds, operators and
+# types; splitting them would scatter one table across several methods.
+Metrics/CyclomaticComplexity:
+  Excluded:
+    - src/garnet-expression/checker.cr
+    - src/garnet-expression/compiler.cr
+    - src/garnet-expression/crystal_emitter.cr
+    - src/garnet-expression/functions.cr
+    - src/garnet-expression/json.cr
+    - src/garnet-expression/lexer.cr
+    - src/garnet-expression/printer.cr
