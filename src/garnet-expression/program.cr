@@ -17,6 +17,7 @@ module Garnet::Expression
     getter type : Type
 
     @thunk : Compiler::Thunk
+    @dependencies : Array(Path)? = nil
 
     def initialize(@source : String, @ast : AST::Node, @ir : IR::Node, @type : Type)
       @thunk = Compiler.compile(@ir)
@@ -25,7 +26,7 @@ module Garnet::Expression
     # The variables the expression reads, in order of first appearance.
     # Branches that folding removed don't count.
     def dependencies : Array(Path)
-      ir.refs.map(&.path).uniq!
+      @dependencies ||= ir.refs.map(&.path).uniq!
     end
 
     # The names of the functions the expression calls.

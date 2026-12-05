@@ -24,17 +24,24 @@ module Garnet::Expression
     end
 
     def value(env : Environment) : Value
-      revisions = current(env)
-      return @value unless stale?(revisions)
+      return @value unless stale?(env)
       @value = program.evaluate(env)
       @evaluations += 1
-      @revisions = revisions
+      record_revisions(env)
       @value
     end
 
     # Whether the next `#value` would evaluate.
     def stale?(env : Environment) : Bool
-      stale?(current(env))
+      previous = @revisions
+      return true unless previous
+      deps = program.dependencies
+      return true unless previous.size == deps.size
+      deps.each_with_index do |path, idx|
+        rev = env.revision(path)
+        return true if rev.nil? || previous.unsafe_fetch(idx) != rev
+      end
+      false
     end
 
     # Forgets the cached value.
@@ -42,13 +49,14 @@ module Garnet::Expression
       @revisions = nil
     end
 
-    private def current(env : Environment) : Array(UInt64?)
-      program.dependencies.map { |path| env.revision(path).as(UInt64?) }
-    end
-
-    private def stale?(revisions : Array(UInt64?)) : Bool
-      previous = @revisions
-      previous.nil? || previous != revisions || revisions.any?(Nil)
+    private def record_revisions(env : Environment) : Nil
+      deps = program.dependencies
+      buf = @revisions
+      if buf && buf.size == deps.size
+        deps.each_with_index { |path, idx| buf[idx] = env.revision(path) }
+      else
+        @revisions = deps.map { |path| env.revision(path).as(UInt64?) }
+      end
     end
   end
 end

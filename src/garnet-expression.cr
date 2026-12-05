@@ -1,5 +1,6 @@
 require "json"
 require "levenshtein"
+require "garnet-reflect"
 require "garnet-math"
 require "garnet-color"
 
@@ -53,3 +54,4 @@ require "./garnet-expression/dependency_graph"
 require "./garnet-expression/memo"
 require "./garnet-expression/conditions"
 require "./garnet-expression/json"
+require "./garnet-expression/reflect"
