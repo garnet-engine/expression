@@ -124,7 +124,6 @@ module Garnet::Expression
         raw = @value.reflect_read_scalar(idx)
         case raw
         when Nil, Bool, Int64, Float64, String then raw
-        else                                        nil
         end
       end
     end
